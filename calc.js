@@ -28,7 +28,7 @@ const PACKAGES = {
     base: 150000,
     tagline: 'Esencial',
     popular: false,
-    maxClassesPerMarca: 1,
+    maxClassesPerMarca: 2,
     maxMarcas: 1,
     includes: [
       'Análisis de Viabilidad',
