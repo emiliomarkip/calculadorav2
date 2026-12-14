@@ -452,7 +452,7 @@ function Controls({ selectedClasses, setSelectedClasses, pkg, setPkg, displayMod
     setDiscount(n);
   };
   const pkgDef = PKGS[pkg];
-  const classMax = pkg === 'basico' ? 1 : null;
+  const classMax = pkg === 'basico' ? PKGS.basico.maxClassesPerMarca : null;
   return (
     <>
       <div className="control">
@@ -492,7 +492,7 @@ function Controls({ selectedClasses, setSelectedClasses, pkg, setPkg, displayMod
           <div className="control control-classes">
             <label className="control-label">
               Clase{selectedClasses.length !== 1 ? 's' : ''}
-              {pkg === 'basico' && <span className="control-hint"> · máx 1</span>}
+              {pkg === 'basico' && <span className="control-hint"> · máx {PKGS.basico.maxClassesPerMarca}</span>}
             </label>
             <ClassSelector
               selectedIds={selectedClasses}
@@ -638,10 +638,11 @@ function App() {
 
   const multimarca = tweaks.multimarca;
 
-  // Si paso a básico y hay más de 1 clase, recorto (salvo en multimarca, que permite repartir clases).
+  // Si paso a básico y hay más clases que su tope (2), recorto (salvo en multimarca, que permite repartir clases).
   React.useEffect(() => {
-    if (pkg === 'basico' && !multimarca && selectedClasses.length > 1) {
-      setSelectedClasses(selectedClasses.slice(0, 1));
+    const basicoMax = PKGS.basico.maxClassesPerMarca;
+    if (pkg === 'basico' && !multimarca && selectedClasses.length > basicoMax) {
+      setSelectedClasses(selectedClasses.slice(0, basicoMax));
     }
   }, [pkg, multimarca]);
 
@@ -652,7 +653,7 @@ function App() {
     setTweaks(t => ({ ...t, colorScheme: pkg === 'basico' ? 'amber' : 'purple' }));
   }, [pkg, userOverrodeColor]);
 
-  // Tope de clases por presentación según el plan (Pro: 2, Básico: 1). Cada marca se
+  // Tope de clases por presentación según el plan (Pro: 2, Básico: 2). Cada marca se
   // divide automáticamente en presentaciones respetando este máximo, en ambos modos.
   const maxPerMarca = PKGS[pkg].maxClassesPerMarca || 99;
 
